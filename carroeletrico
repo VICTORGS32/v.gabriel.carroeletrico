@@ -1,0 +1,111 @@
+public class CarroEletrico {
+    // Atributos privados
+    private String modelo;
+    private int velocidadeAtual;
+    private int cargaBateria;
+
+    // Construtor
+    public CarroEletrico(String modelo) {
+        this.modelo = modelo;
+        this.velocidadeAtual = 0;
+        this.cargaBateria = 100;
+    }
+
+    // Métodos (Regras de Negócio)
+    public void acelerar() {
+        if (cargaBateria <= 0) {
+            System.out.println("Erro: Não é possível acelerar. Bateria descarregada!");
+            return;
+        }
+        if (velocidadeAtual >= 120) {
+            System.out.println("Erro: Velocidade máxima de 120 km/h já atingida!");
+            return;
+        }
+
+        velocidadeAtual += 20;
+        cargaBateria -= 5;
+        
+        // Garante que a bateria não fique negativa por segurança de exibição
+        if (cargaBateria < 0) {
+            cargaBateria = 0;
+        }
+        
+        System.out.println(modelo + " acelerou! Velocidade: " + velocidadeAtual + " km/h | Bateria: " + cargaBateria + "%");
+    }
+
+    public void frear() {
+        if (velocidadeAtual <= 0) {
+            System.out.println("O carro já está totalmente parado.");
+            return;
+        }
+
+        velocidadeAtual -= 20;
+        System.out.println(modelo + " freou. Velocidade: " + velocidadeAtual + " km/h");
+    }
+
+    public void carregarBateria() {
+        if (velocidadeAtual > 0) {
+            System.out.println("Erro: Não é seguro carregar a bateria com o carro em movimento!");
+            return;
+        }
+
+        cargaBateria = 100;
+        System.out.println("Bateria totalmente carregada (100%)!");
+    }
+
+    // Getters e Setters
+    public String getModelo() {
+        return modelo;
+    }
+
+    public void setModelo(String modelo) {
+        this.modelo = modelo;
+    }
+
+    public int getVelocidadeAtual() {
+        return velocidadeAtual;
+    }
+
+    public int getCargaBateria() {
+        return cargaBateria;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Instanciando o carro elétrico
+        CarroEletrico meuCarro = new CarroEletrico("Tesla Model 3");
+        
+        System.out.println("--- Iniciando Simulação ---");
+        System.out.println("Modelo: " + meuCarro.getModelo());
+        System.out.println("Velocidade Inicial: " + meuCarro.getVelocidadeAtual() + " km/h");
+        System.out.println("Bateria Inicial: " + meuCarro.getCargaBateria() + "%");
+        System.out.println("---------------------------\n");
+
+        // 1. Testando o limite de velocidade máxima (120 km/h)
+        System.out.println("Acelerando até o limite de velocidade...");
+        for (int i = 0; i < 7; i++) {
+            meuCarro.acelerar();
+        }
+        
+        System.out.println();
+
+        // 2. Tentando carregar o carro em movimento (Deve exibir erro)
+        System.out.println("Tentando carregar a bateria em movimento...");
+        meuCarro.carregarBateria();
+        
+        System.out.println();
+
+        // 3. Freando o carro para testar a recarga parado
+        System.out.println("Freando o carro até parar...");
+        while (meuCarro.getVelocidadeAtual() > 0) {
+            meuCarro.frear();
+        }
+        
+        System.out.println();
+
+        // 4. Carregando o carro parado (Deve funcionar)
+        System.out.println("Tentando carregar a bateria com o carro parado...");
+        meuCarro.carregarBateria();
+    }
+}
